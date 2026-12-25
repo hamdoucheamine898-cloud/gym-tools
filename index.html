@@ -1,515 +1,111 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>أدوات الجيم الشاملة — Gym Tools</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym-app — Tools v2</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #070b08;
+      --card: rgba(18, 28, 21, 0.74);
+      --border: rgba(52, 211, 153, 0.22);
+      --accent: #22c55e;
+      --text: #f3f6f4;
+      --muted: #9fb0a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0d12;
-      color: #f3f4f6;
-      padding: 20px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, rgba(34, 197, 94, 0.15), transparent 45%), var(--bg);
+      color: var(--text);
+      padding: 24px 16px 60px;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
+    .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
+      border-radius: 20px; padding: 20px; display: grid; gap: 12px;
     }
-    header {
-      text-align: center;
-      margin-bottom: 20px;
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; color: #dcfce7; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    input, button {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(8, 14, 10, 0.85); color: var(--text); font-size: 15px;
     }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
-      color: #22c55e;
-    }
-    header p {
-      margin: 0;
-      color: #cbd5e1;
-      line-height: 1.6;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #131720;
-      color: #e2e8f0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #22c55e;
-      color: #052e16;
-      border-color: #22c55e;
-    }
-    .tool-panel {
-      display: none;
-      background: #131720;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .tool-panel.active {
-      display: block;
-    }
-    .tool-panel h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      color: #22c55e;
-    }
-    .field {
-      margin-bottom: 12px;
-    }
-    .field label {
-      display: block;
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b0d12;
-      color: #f3f4f6;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-    .action-btn {
-      width: 100%;
-      padding: 11px;
-      border: 0;
-      border-radius: 8px;
-      background: #22c55e;
-      color: #052e16;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .timer-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .preset-btn {
-      flex: 1 1 70px;
-      padding: 9px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b0d12;
-      color: #f3f4f6;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .timer-display {
-      text-align: center;
-      font-size: 44px;
-      font-weight: 800;
-      color: #22c55e;
-      background: #0b0d12;
-      border: 1px solid #22c55e;
-      border-radius: 12px;
-      padding: 16px;
-      margin: 12px 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .timer-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .secondary-btn {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b0d12;
-      color: #e2e8f0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .result {
-      margin-top: 12px;
-      padding: 12px;
-      background: #0b0d12;
-      border: 1px solid #22c55e;
-      border-radius: 8px;
-      color: #e2e8f0;
-      line-height: 1.8;
-      display: none;
-    }
-    .promo-box {
-      background: #131720;
-      border: 1px solid #22c55e;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: center;
-      margin-top: 22px;
-    }
-    .promo-box h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-    }
-    .promo-box p {
-      color: #cbd5e1;
-      line-height: 1.7;
-      margin: 0 0 14px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn-primary, .btn-secondary {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .btn-primary {
-      background: #22c55e;
-      color: #052e16;
-    }
-    .btn-secondary {
-      background: #0b0d12;
-      color: #22c55e;
-      border: 1px solid #22c55e;
-    }
-    footer {
-      margin-top: 26px;
-      text-align: center;
-      font-size: 13px;
-      color: #94a3b8;
-    }
+    button { background: var(--accent); color: #052e16; font-weight: 700; border: none; cursor: pointer; }
+    .out { color: #86efac; font-weight: 700; font-size: 15px; min-height: 22px; }
+    .timer { font-size: 36px; font-weight: 800; text-align: center; color: #86efac; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>أدوات الجيم الشاملة</h1>
-      <p>كل ما تحتاجه قبل التمرين وأثناءه في مكان واحد: سعرات، بروتين، 1RM، BMI، ماء، أوزان البار، ومؤقت راحة.</p>
-    </header>
+  <main class="wrap">
+    <section class="card">
+      <h1>Gym-app Tools v2</h1>
+      <p style="color:var(--muted)">أدوات سريعة للتمارين والتغذية بنفس هوية النسخة المطورة[span_18](start_span)[span_18](end_span).</p>
+    </section>
 
-    <nav class="tabs" aria-label="أدوات الجيم">
-      <button class="tab-btn active" type="button" onclick="switchTab('macros', this)">السعرات والبروتين</button>
-      <button class="tab-btn" type="button" onclick="switchTab('rm', this)">حاسبة 1RM</button>
-      <button class="tab-btn" type="button" onclick="switchTab('bmi', this)">مؤشر BMI</button>
-      <button class="tab-btn" type="button" onclick="switchTab('water', this)">الماء اليومي</button>
-      <button class="tab-btn" type="button" onclick="switchTab('plates', this)">أوزان البار</button>
-      <button class="tab-btn" type="button" onclick="switchTab('timer', this)">مؤقت الراحة</button>
-    </nav>
-
-    <!-- 1. السعرات والبروتين -->
-    <section id="panel-macros" class="tool-panel active">
-      <h2>حاسبة السعرات والبروتين</h2>
+    <section class="card">
+      <h2>حاسبة البروتين اليومي</h2>
       <div class="row">
-        <div class="field">
-          <label for="weight">الوزن (كغ)</label>
-          <input id="weight" type="number" placeholder="مثال: 75">
-        </div>
-        <div class="field">
-          <label for="height">الطول (سم)</label>
-          <input id="height" type="number" placeholder="مثال: 178">
-        </div>
-        <div class="field">
-          <label for="age">العمر</label>
-          <input id="age" type="number" placeholder="مثال: 22">
-        </div>
+        <input id="weight" type="number" placeholder="الوزن (kg)" />
+        <button onclick="calcProtein()">احسب</button>
       </div>
+      <div class="out" id="proteinOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>تقدير أقصى وزن (1RM)</h2>
       <div class="row">
-        <div class="field">
-          <label for="gender">الجنس</label>
-          <select id="gender">
-            <option value="male">ذكر</option>
-            <option value="female">أنثى</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="activity">مستوى النشاط</label>
-          <select id="activity">
-            <option value="1.2">قليل الحركة</option>
-            <option value="1.375">تمرين 1–3 أيام أسبوعياً</option>
-            <option value="1.55" selected>تمرين 3–5 أيام أسبوعياً</option>
-            <option value="1.725">تمرين مكثف 6–7 أيام</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="goal">الهدف</label>
-          <select id="goal">
-            <option value="maintain">المحافظة على الوزن</option>
-            <option value="cut">تنشيف (خسارة دهون)</option>
-            <option value="bulk">تضخيم (زيادة عضلات)</option>
-          </select>
-        </div>
+        <input id="liftWeight" type="number" placeholder="الوزن (kg)" />
+        <input id="reps" type="number" placeholder="التكرارات (1-12)" />
+        <button onclick="calc1RM()">احسب 1RM</button>
       </div>
-      <button class="action-btn" type="button" onclick="calcMacros()">احسب الآن</button>
-      <div id="macrosResult" class="result"></div>
+      <div class="out" id="rmOut"></div>
     </section>
 
-    <!-- 2. 1RM -->
-    <section id="panel-rm" class="tool-panel">
-      <h2>حاسبة أقصى وزن لتكرار واحد (1RM)</h2>
+    <section class="card">
+      <h2>مؤقت الراحة (ثانية)</h2>
+      <div class="timer" id="timerDisplay">01:30</div>
       <div class="row">
-        <div class="field">
-          <label for="liftWeight">الوزن المرفوع (كغ)</label>
-          <input id="liftWeight" type="number" placeholder="مثال: 80">
-        </div>
-        <div class="field">
-          <label for="reps">عدد التكرارات</label>
-          <input id="reps" type="number" placeholder="مثال: 8">
-        </div>
-      </div>
-      <button class="action-btn" type="button" onclick="calc1RM()">احسب 1RM</button>
-      <div id="rmResult" class="result"></div>
-    </section>
-
-    <!-- 3. BMI -->
-    <section id="panel-bmi" class="tool-panel">
-      <h2>حاسبة مؤشر كتلة الجسم (BMI)</h2>
-      <div class="row">
-        <div class="field">
-          <label for="bmiWeight">الوزن (كغ)</label>
-          <input id="bmiWeight" type="number" placeholder="مثال: 75">
-        </div>
-        <div class="field">
-          <label for="bmiHeight">الطول (سم)</label>
-          <input id="bmiHeight" type="number" placeholder="مثال: 178">
-        </div>
-      </div>
-      <button class="action-btn" type="button" onclick="calcBMI()">احسب BMI</button>
-      <div id="bmiResult" class="result"></div>
-    </section>
-
-    <!-- 4. الماء -->
-    <section id="panel-water" class="tool-panel">
-      <h2>حاسبة احتياج الماء اليومي</h2>
-      <div class="row">
-        <div class="field">
-          <label for="waterWeight">الوزن (كغ)</label>
-          <input id="waterWeight" type="number" placeholder="مثال: 75">
-        </div>
-        <div class="field">
-          <label for="workoutMinutes">مدة التمرين اليومي (دقيقة)</label>
-          <input id="workoutMinutes" type="number" placeholder="مثال: 60">
-        </div>
-      </div>
-      <button class="action-btn" type="button" onclick="calcWater()">احسب كمية الماء</button>
-      <div id="waterResult" class="result"></div>
-    </section>
-
-    <!-- 5. أوزان البار -->
-    <section id="panel-plates" class="tool-panel">
-      <h2>حاسبة أقراص البار (Plate Calculator)</h2>
-      <div class="row">
-        <div class="field">
-          <label for="targetWeight">الوزن الإجمالي المطلوب (كغ)</label>
-          <input id="targetWeight" type="number" placeholder="مثال: 100">
-        </div>
-        <div class="field">
-          <label for="barWeight">وزن البار (كغ)</label>
-          <select id="barWeight">
-            <option value="20" selected>20 كغ (أولمبي قياسي)</option>
-            <option value="15">15 كغ</option>
-            <option value="10">10 كغ</option>
-          </select>
-        </div>
-      </div>
-      <button class="action-btn" type="button" onclick="calcPlates()">احسب الأقراص لكل جهة</button>
-      <div id="platesResult" class="result"></div>
-    </section>
-
-    <!-- 6. مؤقت الراحة -->
-    <section id="panel-timer" class="tool-panel">
-      <h2>مؤقت الراحة بين الجولات</h2>
-      <div class="timer-presets">
-        <button class="preset-btn" type="button" onclick="setTimer(60)">60 ث</button>
-        <button class="preset-btn" type="button" onclick="setTimer(90)">90 ث</button>
-        <button class="preset-btn" type="button" onclick="setTimer(120)">120 ث</button>
-        <button class="preset-btn" type="button" onclick="setTimer(180)">180 ث</button>
-      </div>
-      <div id="timerDisplay" class="timer-display">01:30</div>
-      <div class="timer-controls">
-        <button class="action-btn" type="button" onclick="startTimer()">ابدأ</button>
-        <button class="secondary-btn" type="button" onclick="pauseTimer()">إيقاف</button>
-        <button class="secondary-btn" type="button" onclick="resetTimer()">إعادة</button>
+        <button onclick="startTimer(90)">90 ثانية</button>
+        <button onclick="startTimer(120)">120 ثانية</button>
+        <button onclick="stopTimer()" style="background:#1f2937;color:#f3f6f4">إيقاف</button>
       </div>
     </section>
-
-    <section class="promo-box">
-      <h2>حوّل حساباتك إلى التزام يومي</h2>
-      <p>سجّل تمارينك وأوزانك وعاداتك داخل تطبيق Gym-app، أو احجز النسخة الكاملة عبر صفحة العرض.</p>
-      <div class="actions">
-        <a href="https://hamdoucheamine898-cloud.github.io/Gym-app./" class="btn-primary" rel="noopener noreferrer">النسخة التجريبية</a>
-        <a href="https://gym-promo.vercel.app/" class="btn-secondary" rel="noopener noreferrer">احجز نسختك الآن</a>
-      </div>
-    </section>
-
-    <footer>
-      AMINE HAMDOUCHE 2026 © — Gym Tools
-    </footer>
   </main>
 
   <script>
-    function switchTab(id, btn) {
-      document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("panel-" + id).classList.add("active");
-      btn.classList.add("active");
+    function calcProtein() {
+      const w = parseFloat(document.getElementById('weight').value);
+      const out = document.getElementById('proteinOut');
+      if (!w || w <= 0) return out.textContent = 'أدخل وزناً صحيحاً.';
+      out.textContent = `الاحتياج التقريبي: ${Math.round(w * 1.6)}g – ${Math.round(w * 2.2)}g بروتين/يوم.`;
     }
-
-    function showResult(id, html) {
-      const el = document.getElementById(id);
-      el.style.display = "block";
-      el.innerHTML = html;
-    }
-
-    function calcMacros() {
-      const w = Number(document.getElementById("weight").value);
-      const h = Number(document.getElementById("height").value);
-      const a = Number(document.getElementById("age").value);
-      const g = document.getElementById("gender").value;
-      const act = Number(document.getElementById("activity").value);
-      const goal = document.getElementById("goal").value;
-
-      if (!w || !h || !a) {
-        return showResult("macrosResult", "أدخل الوزن والطول والعمر أولاً.");
-      }
-
-      const bmr = g === "male"
-        ? (10 * w) + (6.25 * h) - (5 * a) + 5
-        : (10 * w) + (6.25 * h) - (5 * a) - 161;
-
-      let tdee = Math.round(bmr * act);
-      if (goal === "cut") tdee -= 400;
-      if (goal === "bulk") tdee += 300;
-
-      const protein = Math.round(w * 2);
-      showResult(
-        "macrosResult",
-        "السعرات اليومية التقريبية: <strong>" + tdee + " سعرة</strong><br>" +
-        "البروتين المقترح: <strong>" + protein + " غرام يومياً</strong>"
-      );
-    }
-
     function calc1RM() {
-      const w = Number(document.getElementById("liftWeight").value);
-      const r = Number(document.getElementById("reps").value);
-      if (!w || !r || r < 1) {
-        return showResult("rmResult", "أدخل الوزن وعدد التكرارات أولاً.");
-      }
+      const w = parseFloat(document.getElementById('liftWeight').value);
+      const r = parseInt(document.getElementById('reps').value, 10);
+      const out = document.getElementById('rmOut');
+      if (!w || !r || r < 1) return out.textContent = 'أدخل الوزن والتكرارات.';
       const rm = Math.round(w * (1 + r / 30));
-      showResult(
-        "rmResult",
-        "أقصى وزن تقديري (1RM): <strong>" + rm + " كغ</strong><br>" +
-        "90%: <strong>" + Math.round(rm * 0.9) + " كغ</strong> · " +
-        "85%: <strong>" + Math.round(rm * 0.85) + " كغ</strong> · " +
-        "75%: <strong>" + Math.round(rm * 0.75) + " كغ</strong>"
-      );
+      out.textContent = `التقدير التقريبي لـ 1RM: ${rm} kg.`;
     }
-
-    function calcBMI() {
-      const w = Number(document.getElementById("bmiWeight").value);
-      const hCm = Number(document.getElementById("bmiHeight").value);
-      if (!w || !hCm) {
-        return showResult("bmiResult", "أدخل الوزن والطول أولاً.");
-      }
-      const h = hCm / 100;
-      const bmi = (w / (h * h)).toFixed(1);
-      let status = "وزن طبيعي";
-      if (bmi < 18.5) status = "نحافة";
-      else if (bmi >= 25 && bmi < 30) status = "زيادة وزن";
-      else if (bmi >= 30) status = "سمنة";
-      showResult("bmiResult", "مؤشر BMI: <strong>" + bmi + "</strong> — التصنيف: <strong>" + status + "</strong>");
-    }
-
-    function calcWater() {
-      const w = Number(document.getElementById("waterWeight").value);
-      const mins = Number(document.getElementById("workoutMinutes").value) || 0;
-      if (!w) {
-        return showResult("waterResult", "أدخل وزنك أولاً.");
-      }
-      const liters = ((w * 35 + (mins / 30) * 350) / 1000).toFixed(1);
-      showResult("waterResult", "الكمية المقترحة اليوم: <strong>" + liters + " لتر</strong> من الماء.");
-    }
-
-    function calcPlates() {
-      const total = Number(document.getElementById("targetWeight").value);
-      const bar = Number(document.getElementById("barWeight").value);
-      if (!total || total < bar) {
-        return showResult("platesResult", "أدخل وزناً أكبر من أو يساوي وزن البار.");
-      }
-      let side = (total - bar) / 2;
-      const plates = [25, 20, 15, 10, 5, 2.5, 1.25];
-      const used = [];
-      for (const p of plates) {
-        const count = Math.floor(side / p + 1e-9);
-        if (count > 0) {
-          used.push(count + "×" + p + " كغ");
-          side -= count * p;
-        }
-      }
-      const text = used.length ? used.join(" ، ") : "البار فارغ فقط";
-      const diff = side > 0.05 ? "<br>متبقي غير موزّع: " + side.toFixed(2) + " كغ لكل جهة" : "";
-      showResult("platesResult", "الأقراص المطلوبة لكل جهة: <strong>" + text + "</strong>" + diff);
-    }
-
-    let timerSeconds = 90;
-    let defaultSeconds = 90;
-    let timerInterval = null;
-
-    function renderTimer() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-      const s = String(timerSeconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = m + ":" + s;
-    }
-
-    function setTimer(sec) {
-      pauseTimer();
-      defaultSeconds = sec;
-      timerSeconds = sec;
-      renderTimer();
-    }
-
-    function startTimer() {
-      if (timerInterval || timerSeconds <= 0) return;
-      timerInterval = setInterval(() => {
-        timerSeconds--;
-        renderTimer();
-        if (timerSeconds <= 0) {
-          pauseTimer();
-        }
+    let interval = null;
+    function startTimer(sec) {
+      clearInterval(interval);
+      let left = sec;
+      renderTimer(left);
+      interval = setInterval(() => {
+        left--;
+        renderTimer(Math.max(0, left));
+        if (left <= 0) clearInterval(interval);
       }, 1000);
     }
-
-    function pauseTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
+    function stopTimer() { clearInterval(interval); }
+    function renderTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
     }
-
-    function resetTimer() {
-      pauseTimer();
-      timerSeconds = defaultSeconds;
-      renderTimer();
-    }
-
-    renderTimer();
   </script>
 </body>
 </html>
