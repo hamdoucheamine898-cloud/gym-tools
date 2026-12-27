@@ -3,169 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym-app | الأدوات — AMINE HAMDOUCHE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap">
-<style>
-@keyframes sky{to{background-position:0 200%}}
-@keyframes rain{to{background-position:200% 0}}
-@keyframes drift{50%{transform:translate(60px,80px) scale(1.35)}}
-@keyframes up{from{opacity:0;transform:translateY(28px)}}
-input::placeholder{color:#E6DEFF}
-option{color:#000}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-body{margin:0;background:#160A3A}
-a{color:#67E8F9}
-a:hover{color:#fff}
-</style>
+<title>Gym-app | الأدوات</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap"><style>@keyframes sky{to{background-position:0 200%}}@keyframes rain{to{background-position:200% 0}}@keyframes drift{50%{transform:translate(60px,80px) scale(1.35)}}@keyframes flow{to{background-position:150% 0}}@keyframes up{from{opacity:0;transform:translateY(28px)}}@keyframes lift{50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}input::placeholder{color:#E6DEFF}option{color:#000}@media (prefers-reduced-motion:reduce){*{animation:none!important}}body{margin:0}a{color:#67E8F9}a:hover{color:#fff}</style>
+<style>body{background:#160A3A}input::placeholder{color:#E6DEFF}</style>
 </head>
 <body>
-<div dir="rtl" style="min-height:100vh;box-sizing:border-box;padding:20px 16px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/100% 200%;animation:sky 10s linear infinite;color:#fff;font-family:Alexandria,sans-serif">
-  <div aria-hidden="true" style="position:absolute;left:190px;top:-40px;width:190px;height:190px;border-radius:50%;background:#22E584;filter:blur(30px);opacity:.6;animation:drift 10s ease-in-out infinite reverse"></div>
-  <div aria-hidden="true" style="position:absolute;left:60px;top:300px;width:190px;height:190px;border-radius:50%;background:#FFE600;filter:blur(30px);opacity:.6;animation:drift 12s ease-in-out infinite"></div>
-  <div aria-hidden="true" style="position:absolute;left:-60px;top:-30px;width:230px;height:230px;border-radius:50%;background:#FF2E93;filter:blur(28px);opacity:.75;animation:drift 7s ease-in-out infinite"></div>
-  <div aria-hidden="true" style="position:absolute;left:220px;top:130px;width:220px;height:220px;border-radius:50%;background:#00C2FF;filter:blur(28px);opacity:.75;animation:drift 9s ease-in-out infinite reverse"></div>
-  <div aria-hidden="true" style="position:absolute;left:-80px;top:420px;width:250px;height:250px;border-radius:50%;background:#FF8A00;filter:blur(28px);opacity:.75;animation:drift 11s ease-in-out infinite"></div>
-  <div aria-hidden="true" style="position:absolute;left:190px;top:620px;width:230px;height:230px;border-radius:50%;background:#8B2CFF;filter:blur(28px);opacity:.75;animation:drift 8s ease-in-out infinite reverse"></div>
+<div dir="rtl" style="min-height:100vh;box-sizing:border-box;padding:20px 16px 12px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/100% 200%;animation:sky 10s linear infinite;color:#fff;font-family:Alexandria,sans-serif">
+<div aria-hidden="true" style="position:absolute;left:190px;top:-40px;width:190px;height:190px;border-radius:50%;background:#22E584;filter:blur(30px);opacity:.6;animation:drift 10s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:60px;top:300px;width:190px;height:190px;border-radius:50%;background:#FFE600;filter:blur(30px);opacity:.6;animation:drift 12s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:-60px;top:-30px;width:230px;height:230px;border-radius:50%;background:#FF2E93;filter:blur(28px);opacity:.75;animation:drift 7s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:220px;top:130px;width:220px;height:220px;border-radius:50%;background:#00C2FF;filter:blur(28px);opacity:.75;animation:drift 9s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:-80px;top:420px;width:250px;height:250px;border-radius:50%;background:#FF8A00;filter:blur(28px);opacity:.75;animation:drift 11s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:190px;top:620px;width:230px;height:230px;border-radius:50%;background:#8B2CFF;filter:blur(28px);opacity:.75;animation:drift 8s ease-in-out infinite reverse"></div><div style="position:relative;width:100%;max-width:440px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:28px;font-weight:800">حاسباتك</h1>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">السعرات اليومية TDEE</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="العمر" placeholder="العمر" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><select aria-label="الجنس" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><option>ذكر</option><option>أنثى</option></select></div><select aria-label="النشاط" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><option>نشاط متوسط (3-5 أيام)</option><option>نشاط خفيف</option><option>نشاط عالٍ</option></select>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:#E6DEFF">نتيجتك</span><span id="r1" style="font-size:30px;font-weight:800;color:#67E8F9">— <span style="font-size:13px">سعرة/يوم</span></span></div><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب السعرات</button></div>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">البروتين والماء</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب الاحتياج</button></div><output id="r2" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output></div>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">مؤشر كتلة الجسم BMI</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"></div><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب المؤشر</button><output id="r3" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output></div>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">1. تكرار أقصى (1RM)</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="rw" type="number" inputmode="decimal" min="0" step="any" placeholder="الوزن kg" aria-label="الوزن kg" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="rr" type="number" inputmode="decimal" min="0" step="any" placeholder="التكرارات" aria-label="التكرارات" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"></div><button id="b1" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o1" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">2. نسبة الدهون (Navy)</h2><select id="sx" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><option value="m">ذكر</option><option value="f">أنثى</option></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="fh" type="number" inputmode="decimal" min="0" step="any" placeholder="الطول cm" aria-label="الطول cm" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="fn" type="number" inputmode="decimal" min="0" step="any" placeholder="الرقبة cm" aria-label="الرقبة cm" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="fw" type="number" inputmode="decimal" min="0" step="any" placeholder="الخصر cm" aria-label="الخصر cm" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="fp" type="number" inputmode="decimal" min="0" step="any" placeholder="الورك cm (للأنثى)" aria-label="الورك cm (للأنثى)" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"></div><button id="b2" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o2" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">3. الوزن المثالي</h2><select id="ix" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><option value="m">ذكر</option><option value="f">أنثى</option></select><input id="ih" type="number" inputmode="decimal" min="0" step="any" placeholder="الطول cm" aria-label="الطول cm" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><button id="b3" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o3" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">4. توزيع الماكروز</h2><input id="mc" type="number" inputmode="decimal" min="0" step="any" placeholder="السعرات اليومية" aria-label="السعرات اليومية" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><p style="margin:0;font-size:12px;opacity:.85">بروتين 30% · كربوهيدرات 40% · دهون 30%</p><button id="b4" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o4" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">5. حجم التمرين</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="vs" type="number" inputmode="decimal" min="0" step="any" placeholder="الجولات" aria-label="الجولات" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="vr" type="number" inputmode="decimal" min="0" step="any" placeholder="التكرارات" aria-label="التكرارات" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><input id="vw" type="number" inputmode="decimal" min="0" step="any" placeholder="الوزن kg" aria-label="الوزن kg" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"></div><button id="b5" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o5" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<section style="background:rgba(40,14,95,.45);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #ffffff52;border-radius:24px;box-shadow:inset 0 1px 0 #ffffff59,0 12px 30px #0a002859;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">6. مناطق نبض القلب</h2><input id="ha" type="number" inputmode="decimal" min="0" step="any" placeholder="العمر" aria-label="العمر" style="width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid #ffffff52;background:#ffffff24;color:#fff;font:inherit;font-size:14px"><button id="b6" type="button" style="min-height:48px;border:2px solid #ffffffd9;border-radius:14px;color:#fff;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite">احسب</button><output id="o6" style="text-align:center;font-weight:800;color:#FFE066;min-height:28px;margin:0"></output></section>
+<nav style="margin-top:auto;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35)"><a href="index.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">الرئيسية</a><a href="app.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">التمرين</a><a href="tools.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff">الأدوات</a></nav>
+</div></div><script>
+const i=document.querySelectorAll('input'),[g,act]=document.querySelectorAll('select');
+const [b1,b2,b3]=document.querySelectorAll('button'),$=id=>document.getElementById(id);
+const v=x=>+i[x].value>0?+i[x].value:NaN, bad='أدخل كل القيم';
+b1.onclick=()=>{const k=Math.round((10*v(0)+6.25*v(1)-5*v(2)+(g.selectedIndex?-161:5))*[1.55,1.375,1.725][act.selectedIndex]);
+  $('r1').firstChild.textContent=(k||'—')+' '};
+b2.onclick=()=>{const w=v(3);$('r2').textContent=w?`بروتين ${Math.round(w*1.6)}–${Math.round(w*2.2)} غ · ماء ${(w*0.035).toFixed(1)} لتر`:bad};
+b3.onclick=()=>{const m=v(4)/(v(5)/100)**2;$('r3').textContent=m?m.toFixed(1)+' · '+(m<18.5?'نقص وزن':m<25?'طبيعي':m<30?'وزن زائد':'سمنة'):bad};
 
-  <div style="position:relative;width:100%;max-width:440px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-      <h1 style="margin:0;font-size:28px;font-weight:800">حاسباتك</h1>
-      <span style="font-size:12px;color:#E6DEFF;font-weight:700">AMINE HAMDOUCHE</span>
-    </div>
-
-    <!-- 1. TDEE -->
-    <div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:17px">السعرات اليومية TDEE</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-        <input id="tdeeW" type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <input id="tdeeH" type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <input id="tdeeA" type="number" inputmode="decimal" min="0" step="any" aria-label="العمر" placeholder="العمر" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <select id="tdeeG" aria-label="الجنس" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-          <option>ذكر</option>
-          <option>أنثى</option>
-        </select>
-      </div>
-      <select id="tdeeAct" aria-label="النشاط" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <option>نشاط متوسط (3-5 أيام)</option>
-        <option>نشاط خفيف</option>
-        <option>نشاط عالٍ</option>
-      </select>
-      <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <span style="font-size:13px;color:#E6DEFF">نتيجتك</span>
-        <span id="r1" style="font-size:30px;font-weight:800;color:#67E8F9">— <span style="font-size:13px">سعرة/يوم</span></span>
-      </div>
-      <button id="b1" type="button" style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">احسب السعرات</button>
-    </div>
-
-    <!-- 2. Protein & Water -->
-    <div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:17px">البروتين والماء</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-        <input id="pwW" type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <button id="b2" type="button" style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">احسب الاحتياج</button>
-      </div>
-      <output id="r2" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output>
-    </div>
-
-    <!-- 3. BMI -->
-    <div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:17px">مؤشر كتلة الجسم BMI</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-        <input id="bmiW" type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <input id="bmiH" type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-      </div>
-      <button id="b3" type="button" style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">احسب المؤشر</button>
-      <output id="r3" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output>
-    </div>
-
-    <!-- 4. 1RM -->
-    <div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:17px">أقصى وزن لتكرار واحد (1RM)</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-        <input id="rmW" type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-        <input id="rmR" type="number" inputmode="numeric" min="1" max="20" step="1" aria-label="التكرارات" placeholder="التكرارات" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff">
-      </div>
-      <button id="b4" type="button" style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer">احسب 1RM</button>
-      <output id="r4" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output>
-    </div>
-
-    <!-- 5. Rest Timer -->
-    <div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px">
-      <h2 style="margin:0;font-size:17px">مؤقت الراحة</h2>
-      <div id="timerView" style="text-align:center;font-size:34px;font-weight:800;color:#67E8F9;letter-spacing:2px">01:30</div>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
-        <button type="button" onclick="startRest(60)" style="height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer">60s</button>
-        <button type="button" onclick="startRest(90)" style="height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer">90s</button>
-        <button type="button" onclick="startRest(120)" style="height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer">120s</button>
-        <button type="button" onclick="stopRest()" style="height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#FFE066;font:inherit;font-weight:700;cursor:pointer">إيقاف</button>
-      </div>
-    </div>
-
-    <!-- Bottom Nav (Absolute URLs) -->
-    <nav style="margin-top:auto;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35)">
-      <a href="https://gym-promo.vercel.app/" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">الرئيسية</a>
-      <a href="https://hamdoucheamine898-cloud.github.io/Gym-app./" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">التمرين</a>
-      <a href="https://gym-tools-xi.vercel.app/" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff">الأدوات</a>
-    </nav>
-
-    <footer style="text-align:center;font-size:12px;color:#E6DEFF">تطوير: AMINE HAMDOUCHE • Gym-app Tools</footer>
-  </div>
-</div>
-
-<script>
-const $ = id => document.getElementById(id);
-const pos = id => { const x = +$(id).value; return x > 0 ? x : NaN; };
-const bad = 'أدخل كل القيم';
-
-$('b1').onclick = () => {
-  const w = pos('tdeeW'), h = pos('tdeeH'), a = pos('tdeeA');
-  const gOffset = $('tdeeG').selectedIndex ? -161 : 5;
-  const mult = [1.55, 1.375, 1.725][$('tdeeAct').selectedIndex];
-  const k = Math.round((10 * w + 6.25 * h - 5 * a + gOffset) * mult);
-  $('r1').firstChild.textContent = (Number.isFinite(k) ? k : '—') + ' ';
-};
-
-$('b2').onclick = () => {
-  const w = pos('pwW');
-  $('r2').textContent = Number.isFinite(w)
-    ? `بروتين ${Math.round(w * 1.6)}–${Math.round(w * 2.2)} غ · ماء ${(w * 0.035).toFixed(1)} لتر`
-    : bad;
-};
-
-$('b3').onclick = () => {
-  const w = pos('bmiW'), h = pos('bmiH');
-  const m = w / ((h / 100) ** 2);
-  $('r3').textContent = Number.isFinite(m)
-    ? m.toFixed(1) + ' · ' + (m < 18.5 ? 'نقص وزن' : m < 25 ? 'طبيعي' : m < 30 ? 'وزن زائد' : 'سمنة')
-    : bad;
-};
-
-$('b4').onclick = () => {
-  const w = pos('rmW'), r = pos('rmR');
-  const rm = Math.round(w * (1 + r / 30));
-  $('r4').textContent = Number.isFinite(rm) ? `التقدير التقريبي: ${rm} kg` : bad;
-};
-
-let restIv = null, restLeft = 90;
-function renderRest() {
-  const m = String(Math.floor(restLeft / 60)).padStart(2, '0');
-  const s = String(restLeft % 60).padStart(2, '0');
-  $('timerView').textContent = `${m}:${s}`;
-}
-function startRest(sec) {
-  clearInterval(restIv);
-  restLeft = sec;
-  renderRest();
-  restIv = setInterval(() => {
-    restLeft--;
-    renderRest();
-    if (restLeft <= 0) { clearInterval(restIv); restIv = null; }
-  }, 1000);
-}
-function stopRest() {
-  clearInterval(restIv);
-  restIv = null;
-}
-</script>
-</body>
-</html>
+{
+const N=id=>+document.getElementById(id).value, S=id=>document.getElementById(id).value;
+const bad='أدخل القيم أولاً';
+const put=(id,t)=>document.getElementById(id).textContent=t;
+document.getElementById('b1').onclick=()=>{const w=N('rw'),r=N('rr');put('o1',w&&r?Math.round(w*(1+r/30))+' kg تقريباً':bad)};
+document.getElementById('b2').onclick=()=>{const h=N('fh'),nk=N('fn'),wa=N('fw'),hp=N('fp');let v;
+ if(S('sx')==='m'){if(h&&nk&&wa&&wa>nk)v=495/(1.0324-0.19077*Math.log10(wa-nk)+0.15456*Math.log10(h))-450}
+ else if(h&&nk&&wa&&hp&&wa+hp>nk)v=495/(1.29579-0.35004*Math.log10(wa+hp-nk)+0.221*Math.log10(h))-450;
+ put('o2',v&&v>0&&v<70?v.toFixed(1)+'% دهون تقريباً':bad)};
+document.getElementById('b3').onclick=()=>{const h=N('ih');if(!h)return put('o3',bad);
+ const inch=h/2.54-60,v=(S('ix')==='m'?50:45.5)+2.3*inch;put('o3',v.toFixed(1)+' kg تقريباً (طريقة Devine)')};
+document.getElementById('b4').onclick=()=>{const c=N('mc');if(!c)return put('o4',bad);
+ put('o4',`بروتين ${Math.round(c*.3/4)} غ · كربوهيدرات ${Math.round(c*.4/4)} غ · دهون ${
