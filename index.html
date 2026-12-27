@@ -1,94 +1,28 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym-app — Tools</title>
-  <style>
-    :root { --glass: rgba(18, 12, 34, 0.72); --border: rgba(255,255,255,0.16); --text: #fff; --muted: #d8cbe8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body {
-      min-height: 100vh; color: var(--text); padding: 18px 14px 92px;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.45), transparent 45%),
-        radial-gradient(circle at 90% 25%, rgba(168, 85, 247, 0.5), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.45), transparent 50%),
-        #120824;
-    }
-    .wrap { max-width: 460px; margin: 0 auto; display: grid; gap: 12px; }
-    .card { background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(16px); border-radius: 22px; padding: 16px; display: grid; gap: 10px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    input, button { padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: rgba(10,6,22,0.75); color: #fff; font-size: 14px; }
-    button { background: linear-gradient(90deg, #ec4899, #f97316); border: none; font-weight: 800; cursor: pointer; }
-    .out { color: #fde047; font-weight: 700; font-size: 13px; min-height: 18px; }
-    .bottom-nav {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: min(460px, calc(100% - 20px)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: rgba(18, 10, 36, 0.88); border: 1px solid var(--border); backdrop-filter: blur(18px);
-      border-radius: 18px; padding: 8px;
-    }
-    .nav-item { text-decoration: none; color: var(--muted); text-align: center; padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700; }
-    .nav-item.active { background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym-app | الأدوات</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;800&display=swap"><style>@keyframes sky{to{background-position:0 200%}}@keyframes rain{to{background-position:200% 0}}@keyframes drift{50%{transform:translate(60px,80px) scale(1.35)}}@keyframes flow{to{background-position:150% 0}}@keyframes up{from{opacity:0;transform:translateY(28px)}}@keyframes lift{50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}input::placeholder{color:#E6DEFF}option{color:#000}@media (prefers-reduced-motion:reduce){*{animation:none!important}}body{margin:0}a{color:#67E8F9}a:hover{color:#fff}</style>
+<style>body{background:#160A3A}input::placeholder{color:#E6DEFF}</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="card">
-      <h2>حاسبتك • AMINE HAMDOUCHE</h2>
-      <div class="row">
-        <input id="w" type="number" placeholder="الوزن (kg)" />
-        <input id="h" type="number" placeholder="الطول (cm)" />
-      </div>
-      <div class="row">
-        <input id="a" type="number" placeholder="العمر" />
-        <button onclick="calcTDEE()">احسب السعرات</button>
-      </div>
-      <div class="out" id="tdeeOut"></div>
-    </section>
-
-    <section class="card">
-      <h3>البروتين والماء</h3>
-      <div class="row">
-        <input id="pw" type="number" placeholder="الوزن (kg)" />
-        <button onclick="calcPW()">احسب الاحتياج</button>
-      </div>
-      <div class="out" id="pwOut"></div>
-    </section>
-
-    <section class="card">
-      <h3>مؤشر 1RM</h3>
-      <div class="row">
-        <input id="lw" type="number" placeholder="الوزن (kg)" />
-        <input id="lr" type="number" placeholder="التكرارات" />
-      </div>
-      <button onclick="calcRM()">احسب 1RM</button>
-      <div class="out" id="rmOut"></div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <a class="nav-item" href="https://gym-promo.vercel.app">الرئيسية</a>
-    <a class="nav-item" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">التطبيق</a>
-    <a class="nav-item active" href="https://gym-tools-xi.vercel.app">الأدوات</a>
-  </nav>
-
-  <script>
-    function calcTDEE() {
-      const weight = +w.value, height = +h.value, age = +a.value;
-      if (!weight || !height || !age) return tdeeOut.textContent = 'أدخل البيانات كاملة.';
-      const tdee = Math.round((10 * weight + 6.25 * height - 5 * age + 5) * 1.55);
-      tdeeOut.textContent = `الثبات: ${tdee} | تنشيف: ${tdee - 400} | تضخيم: ${tdee + 300}`;
-    }
-    function calcPW() {
-      const weight = +pw.value;
-      if (!weight) return pwOut.textContent = 'أدخل الوزن.';
-      pwOut.textContent = `بروتين: ${Math.round(weight * 1.8)}g | ماء: ${(weight * 0.035).toFixed(1)}L`;
-    }
-    function calcRM() {
-      const weight = +lw.value, reps = +lr.value;
-      if (!weight || !reps) return rmOut.textContent = 'أدخل الوزن والتكرارات.';
-      rmOut.textContent = `1RM ≈ ${Math.round(weight * (1 + reps / 30))} kg`;
-    }
-  </script>
+<div dir="rtl" style="min-height:100vh;box-sizing:border-box;padding:20px 16px 12px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/100% 200%;animation:sky 10s linear infinite;color:#fff;font-family:Alexandria,sans-serif">
+<div aria-hidden="true" style="position:absolute;left:190px;top:-40px;width:190px;height:190px;border-radius:50%;background:#22E584;filter:blur(30px);opacity:.6;animation:drift 10s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:60px;top:300px;width:190px;height:190px;border-radius:50%;background:#FFE600;filter:blur(30px);opacity:.6;animation:drift 12s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:-60px;top:-30px;width:230px;height:230px;border-radius:50%;background:#FF2E93;filter:blur(28px);opacity:.75;animation:drift 7s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:220px;top:130px;width:220px;height:220px;border-radius:50%;background:#00C2FF;filter:blur(28px);opacity:.75;animation:drift 9s ease-in-out infinite reverse"></div><div aria-hidden="true" style="position:absolute;left:-80px;top:420px;width:250px;height:250px;border-radius:50%;background:#FF8A00;filter:blur(28px);opacity:.75;animation:drift 11s ease-in-out infinite "></div><div aria-hidden="true" style="position:absolute;left:190px;top:620px;width:230px;height:230px;border-radius:50%;background:#8B2CFF;filter:blur(28px);opacity:.75;animation:drift 8s ease-in-out infinite reverse"></div><div style="position:relative;width:100%;max-width:440px;margin:0 auto;flex:1;display:flex;flex-direction:column;gap:12px">
+<h1 style="margin:0;font-size:28px;font-weight:800">حاسباتك</h1>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">السعرات اليومية TDEE</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="العمر" placeholder="العمر" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><select aria-label="الجنس" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><option>ذكر</option><option>أنثى</option></select></div><select aria-label="النشاط" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><option>نشاط متوسط (3-5 أيام)</option><option>نشاط خفيف</option><option>نشاط عالٍ</option></select>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:#E6DEFF">نتيجتك</span><span id="r1" style="font-size:30px;font-weight:800;color:#67E8F9">— <span style="font-size:13px">سعرة/يوم</span></span></div><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب السعرات</button></div>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">البروتين والماء</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب الاحتياج</button></div><output id="r2" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output></div>
+<div style="background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35);animation:up .8s ease-out backwards;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-size:17px">مؤشر كتلة الجسم BMI</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الوزن kg" placeholder="الوزن kg" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"><input type="number" inputmode="decimal" min="0" step="any" aria-label="الطول cm" placeholder="الطول cm" style="height:44px;box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(255,255,255,.14);padding:0 12px;font:inherit;font-size:14px;color:#fff"></div><button style="height:48px;border:2px solid rgba(255,255,255,.85);border-radius:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff;font:inherit;font-weight:700;font-size:15px">احسب المؤشر</button><output id="r3" style="display:block;text-align:center;font-weight:800;color:#FFE066"></output></div>
+<nav style="margin-top:auto;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(40,14,95,.36);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(10,0,40,.35)"><a href="index.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">الرئيسية</a><a href="app.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:transparent;color:#fff">التمرين</a><a href="tools.html" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border-radius:16px;text-decoration:none;font-weight:700;font-size:14px;background:linear-gradient(90deg,#E11D48,#C2410C,#A16207,#15803D,#0E7490,#2563EB,#7C3AED,#C026D3,#E11D48) 0 0/200% 100%;animation:rain 3s linear infinite;color:#fff">الأدوات</a></nav>
+</div></div><script>
+const i=document.querySelectorAll('input'),[g,act]=document.querySelectorAll('select');
+const [b1,b2,b3]=document.querySelectorAll('button'),$=id=>document.getElementById(id);
+const v=x=>+i[x].value>0?+i[x].value:NaN, bad='أدخل كل القيم';
+b1.onclick=()=>{const k=Math.round((10*v(0)+6.25*v(1)-5*v(2)+(g.selectedIndex?-161:5))*[1.55,1.375,1.725][act.selectedIndex]);
+  $('r1').firstChild.textContent=(k||'—')+' '};
+b2.onclick=()=>{const w=v(3);$('r2').textContent=w?`بروتين ${Math.round(w*1.6)}–${Math.round(w*2.2)} غ · ماء ${(w*0.035).toFixed(1)} لتر`:bad};
+b3.onclick=()=>{const m=v(4)/(v(5)/100)**2;$('r3').textContent=m?m.toFixed(1)+' · '+(m<18.5?'نقص وزن':m<25?'طبيعي':m<30?'وزن زائد':'سمنة'):bad};
+</script>
 </body>
 </html>
