@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gym-app — Tools v2</title>
+  <title>Gym-app — Tools v2 | AMINE HAMDOUCHE</title>
   <style>
     :root {
       --bg: #070b08;
@@ -16,13 +16,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 20% 10%, rgba(34, 197, 94, 0.15), transparent 45%), var(--bg);
+      background: radial-gradient(circle at 20% 10%, rgba(34, 197, 94, 0.16), transparent 45%), var(--bg);
       color: var(--text);
       padding: 18px 16px 60px;
     }
-    .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
-
-    /* شريط التنقل الموحد */
+    .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 16px; }
     .top-nav {
       display: flex; flex-wrap: wrap; gap: 8px;
       background: var(--card); border: 1px solid var(--border);
@@ -36,47 +34,81 @@
     .nav-link.active {
       background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.35);
     }
-
     .card {
       background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(14px);
       border-radius: 20px; padding: 20px; display: grid; gap: 12px;
     }
     h1 { font-size: 26px; }
     h2 { font-size: 18px; color: #dcfce7; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    input, button {
+    .sub { color: var(--muted); font-size: 14px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    input, select, button {
       padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(8, 14, 10, 0.85); color: var(--text); font-size: 15px;
+      background: rgba(8, 14, 10, 0.85); color: var(--text); font-size: 15px; outline: none;
     }
-    button { background: var(--accent); color: #052e16; font-weight: 700; border: none; cursor: pointer; }
+    input:focus, select:focus { border-color: var(--accent); }
+    button { background: var(--accent); color: #052e16; font-weight: 800; border: none; cursor: pointer; }
+    .btn-dark { background: #1f2937; color: #f3f6f4; border: 1px solid var(--border); }
     .out { color: #86efac; font-weight: 700; font-size: 15px; min-height: 22px; }
-    .timer { font-size: 36px; font-weight: 800; text-align: center; color: #86efac; }
+    .timer { font-size: 40px; font-weight: 800; text-align: center; color: #86efac; letter-spacing: 2px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 6px; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="top-nav" aria-label="التنقل بين صفحات Gym-app">
       <a class="nav-link" href="https://gym-promo.vercel.app">الرئيسية (Promo)</a>
-      <a class="nav-link" href="https://hamdoucheamine898-cloud.github.io/Gym-app./" target="_blank" rel="noopener">التطبيق (MVP)</a>
+      <a class="nav-link" href="https://hamdoucheamine898-cloud.github.io/Gym-app./">التطبيق (MVP)</a>
       <a class="nav-link active" href="https://gym-tools-xi.vercel.app">الأدوات (Tools)</a>
     </nav>
 
     <section class="card">
       <h1>Gym-app Tools v2</h1>
-      <p style="color:var(--muted)">أدوات سريعة للتمارين والتغذية بنفس هوية النسخة المطورة ومربوطة بباقي صفحات التطبيق.</p>
+      <div class="sub">إشراف: <strong>AMINE HAMDOUCHE</strong> — جميع حاسبات الجيم واللياقة في مكان واحد.</div>
     </section>
 
     <section class="card">
-      <h2>حاسبة البروتين اليومي</h2>
+      <h2>1. حاسبة السعرات اليومية (TDEE)</h2>
       <div class="row">
-        <input id="weight" type="number" placeholder="الوزن (kg)" />
-        <button onclick="calcProtein()">احسب</button>
+        <input id="calWeight" type="number" placeholder="الوزن (kg)" />
+        <input id="calHeight" type="number" placeholder="الطول (cm)" />
+        <input id="calAge" type="number" placeholder="العمر" />
+        <select id="calGender">
+          <option value="male">ذكر</option>
+          <option value="female">أنثى</option>
+        </select>
+        <select id="calActivity">
+          <option value="1.2">قليل الحركة</option>
+          <option value="1.375">نشاط خفيف (1-3 أيام)</option>
+          <option value="1.55" selected>نشاط متوسط (3-5 أيام)</option>
+          <option value="1.725">نشاط عالٍ (6-7 أيام)</option>
+        </select>
+        <button onclick="calcCalories()">احسب السعرات</button>
       </div>
-      <div class="out" id="proteinOut"></div>
+      <div class="out" id="calOut"></div>
     </section>
 
     <section class="card">
-      <h2>تقدير أقصى وزن (1RM)</h2>
+      <h2>2. حاسبة البروتين والماء اليومي</h2>
+      <div class="row">
+        <input id="proWeight" type="number" placeholder="الوزن (kg)" />
+        <button onclick="calcProteinWater()">احسب الاحتياج</button>
+      </div>
+      <div class="out" id="proOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. حاسبة مؤشر كتلة الجسم (BMI)</h2>
+      <div class="row">
+        <input id="bmiWeight" type="number" placeholder="الوزن (kg)" />
+        <input id="bmiHeight" type="number" placeholder="الطول (cm)" />
+        <button onclick="calcBMI()">احسب BMI</button>
+      </div>
+      <div class="out" id="bmiOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. تقدير أقصى وزن لتكرار واحد (1RM)</h2>
       <div class="row">
         <input id="liftWeight" type="number" placeholder="الوزن (kg)" />
         <input id="reps" type="number" placeholder="التكرارات (1-12)" />
@@ -86,31 +118,63 @@
     </section>
 
     <section class="card">
-      <h2>مؤقت الراحة (ثانية)</h2>
+      <h2>5. مؤقت الراحة بين الجولات</h2>
       <div class="timer" id="timerDisplay">01:30</div>
       <div class="row">
+        <button onclick="startTimer(60)">60 ثانية</button>
         <button onclick="startTimer(90)">90 ثانية</button>
         <button onclick="startTimer(120)">120 ثانية</button>
-        <button onclick="stopTimer()" style="background:#1f2937;color:#f3f6f4">إيقاف</button>
+        <button class="btn-dark" onclick="stopTimer()">إيقاف</button>
       </div>
     </section>
+
+    <footer>تطوير وإشراف: <strong>AMINE HAMDOUCHE</strong> • Gym-app Tools v2</footer>
   </main>
 
   <script>
-    function calcProtein() {
-      const w = parseFloat(document.getElementById('weight').value);
-      const out = document.getElementById('proteinOut');
-      if (!w || w <= 0) return out.textContent = 'أدخل وزناً صحيحاً.';
-      out.textContent = `الاحتياج التقريبي: ${Math.round(w * 1.6)}g – ${Math.round(w * 2.2)}g بروتين/يوم.`;
+    function calcCalories() {
+      const w = parseFloat(document.getElementById('calWeight').value);
+      const h = parseFloat(document.getElementById('calHeight').value);
+      const a = parseFloat(document.getElementById('calAge').value);
+      const g = document.getElementById('calGender').value;
+      const act = parseFloat(document.getElementById('calActivity').value);
+      const out = document.getElementById('calOut');
+      if (!w || !h || !a) return out.textContent = 'يرجى إدخال الوزن والطول والعمر.';
+      const bmr = g === 'male' ? (10 * w + 6.25 * h - 5 * a + 5) : (10 * w + 6.25 * h - 5 * a - 161);
+      const tdee = Math.round(bmr * act);
+      out.textContent = `الثبات: ${tdee} سعرة | للتنشيف: ${tdee - 400} | للتضخيم: ${tdee + 300}`;
     }
+
+    function calcProteinWater() {
+      const w = parseFloat(document.getElementById('proWeight').value);
+      const out = document.getElementById('proOut');
+      if (!w || w <= 0) return out.textContent = 'أدخل وزناً صحيحاً.';
+      const water = (w * 0.035).toFixed(1);
+      out.textContent = `البروتين: ${Math.round(w * 1.6)}g – ${Math.round(w * 2.2)}g/يوم | الماء: ~${water} لتر/يوم`;
+    }
+
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+      const out = document.getElementById('bmiOut');
+      if (!w || !h || h <= 0) return out.textContent = 'أدخل الوزن والطول بشكل صحيح.';
+      const bmi = (w / (h * h)).toFixed(1);
+      let status = 'وزن مثالي';
+      if (bmi < 18.5) status = 'نحافة';
+      else if (bmi >= 25 && bmi < 30) status = 'زيادة وزن';
+      else if (bmi >= 30) status = 'سمنة';
+      out.textContent = `مؤشر كتلة الجسم (BMI): ${bmi} (${status})`;
+    }
+
     function calc1RM() {
       const w = parseFloat(document.getElementById('liftWeight').value);
       const r = parseInt(document.getElementById('reps').value, 10);
       const out = document.getElementById('rmOut');
       if (!w || !r || r < 1) return out.textContent = 'أدخل الوزن والتكرارات.';
       const rm = Math.round(w * (1 + r / 30));
-      out.textContent = `التقدير التقريبي لـ 1RM: ${rm} kg.`;
+      out.textContent = `التقدير التقريبي لأقصى وزن (1RM): ${rm} kg`;
     }
+
     let interval = null;
     function startTimer(sec) {
       clearInterval(interval);
